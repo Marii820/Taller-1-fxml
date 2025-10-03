@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.uniquindio.fx10.controlador.DashboardController"
+            prefHeight="600.0" prefWidth="1000.0"
+            style="-fx-background-color: #ecf0f1;">
+
+    <!-- Sidebar lateral -->
+    <left>
+        <VBox spacing="20" prefWidth="220"
+              style="-fx-background-color: #2c3e50; -fx-padding: 30;">
+            <Label text="Menú"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <Button fx:id="btnListado"
+                    onAction="#abrirListadoProducto"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 14px; -fx-padding: 10 20; -fx-background-radius: 5;"
+                    text="📋 Lista Productos">
+                <cursor><Cursor fx:constant="HAND" /></cursor>
+            </Button>
+
+            <Button fx:id="btnFormulario"
+                    onAction="#abrirFormularioProducto"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 14px; -fx-padding: 10 20; -fx-background-radius: 5;"
+                    text="➕ Crear Producto">
+                <cursor><Cursor fx:constant="HAND" /></cursor>
+            </Button>
+
+            <Button fx:id="btnVolverDashboardTop"
+                    onAction="#volverAlDashboard"
+                    style="-fx-background-color: transparent; -fx-text-fill: #bdc3c7; -fx-font-size: 14px; -fx-padding: 10 20; -fx-background-radius: 5;"
+                    text="← Volver al Dashboard"
+                    visible="false" managed="false">
+                <cursor><Cursor fx:constant="HAND" /></cursor>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- Encabezado -->
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #3498db; -fx-padding: 20;">
+            <Label fx:id="lblTitulo"
+                   text="Dashboard de Productos"
+                   style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- Contenedor central -->
+    <center>
+        <AnchorPane fx:id="contenedorCentral" prefHeight="400.0" prefWidth="700.0"
+                    style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20;"/>
+    </center>
+
+</BorderPane>
